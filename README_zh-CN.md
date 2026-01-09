@@ -56,6 +56,11 @@ python entry.py
 ```
 
 ## 从可执行文件启动
+
+'''
+uv run pyinstaller -F -n onnx-modifier --add-data "onnx_modifier/templates;templates" --add-data "onnx_modifier/static;static" entry.py
+'''
+
 - Windows: 下载可执行文件onnx-modifier.exe (28.3MB) [Google Drive](https://drive.google.com/file/d/1LRXgZauQ5BUENe_PvilRW8WvSO-4Jr9j/view?usp=sharing) / [Baidu NetDisk](https://pan.baidu.com/s/1ZUWP615F9EcsHQLijCCmQA?pwd=vh32)，双击即可启动。
   - 默认使用Edge浏览器作为运行环境。
 

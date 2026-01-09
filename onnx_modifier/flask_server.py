@@ -1,10 +1,26 @@
 import argparse
 import logging
+import sys
+import os
 from flask import Flask, render_template, request
 from .onnx_modifier import onnxModifier
 logging.basicConfig(level=logging.INFO)
 
-app = Flask(__name__)
+# 获取资源文件的路径（支持打包后的 exe）
+def get_resource_path(relative_path):
+    """获取资源文件的绝对路径，支持打包后的 exe"""
+    try:
+        # PyInstaller 创建的临时文件夹
+        base_path = sys._MEIPASS
+    except Exception:
+        # 正常开发环境
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+# 配置 Flask 应用
+template_folder = get_resource_path("templates")
+static_folder = get_resource_path("static")
+app = Flask(__name__, template_folder=template_folder, static_folder=static_folder)
 onnx_modifier = None
 
 @app.route('/')
