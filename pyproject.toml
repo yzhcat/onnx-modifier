@@ -2,7 +2,8 @@
 name = "onnx-modifier"
 version = "1.0.0"
 description = "A tool to modify ONNX models in a visualization fashion, based on Netron and Flask."
-readme = "README_pypi.md"
+readme = "README.md"
+requires-python = ">=3.8"
 authors = [
   { name="Zhang Ge", email="sjtu.zg123@gmail.com" },
 ]
